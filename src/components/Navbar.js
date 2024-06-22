@@ -253,12 +253,14 @@ export default function Navbar() {
           >
             <motion.div className="p-4 text-center">
               <motion.div variants={itemVariants}>
+                <Link href={`/`}>
                 <div className="w-full flex items-center py-2 text-left">
                   <motion.span variants={actionIconVariants}>
                     <FcCustomerSupport className="flex" />
                   </motion.span>
                   <span className="ml-1">Help Center</span>
                 </div>
+                </Link>
               </motion.div>
               <motion.div variants={itemVariants}>
                 <Link href="/">

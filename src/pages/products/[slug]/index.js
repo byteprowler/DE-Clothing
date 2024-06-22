@@ -5,18 +5,17 @@ import { TbCurrencyNaira } from "react-icons/tb";
 import { FaCartPlus } from "react-icons/fa6";
 import { useCart } from '@/context/cartContext';
 
-export default function ProductPage() {
+export default function ProductPage({ product }) {
   const router = useRouter();
-  const { slug } = router.query;
-
-  const product = clothingProducts.find(p => p.name.toLowerCase().replace(/\s+/g, '-') === slug);
-  
   const { addToCart } = useCart();
+
+  if (router.isFallback) {
+    return <div>Loading...</div>;
+  }
 
   if (!product) {
     return <div>Product not found</div>;
   }
-
 
   return (
     <div className="container mx-auto py-8">
@@ -64,4 +63,18 @@ export default function ProductPage() {
       </div>
     </div>
   );
+}
+
+export async function getStaticPaths() {
+  const paths = clothingProducts.map(product => ({
+    params: { slug: product.name.toLowerCase().replace(/\s+/g, '-') }
+  }));
+
+  return { paths, fallback: true };
+}
+
+export async function getStaticProps({ params }) {
+  const product = clothingProducts.find(p => p.name.toLowerCase().replace(/\s+/g, '-') === params.slug);
+
+  return { props: { product } };
 }

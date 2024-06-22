@@ -1,10 +1,7 @@
-import products from '@/data/product';
-import ProductList from '../components/ProductList';
 import {FaApple, FaGoogle, FaShirt} from "react-icons/fa6"
 import { clothingProducts } from '@/data/product';
 import Carousel from '@/components/Carousel';
 import Header from '@/components/Header';
-import BgImage from '@/components/BgImage';
 
 const cP = clothingProducts.filter(cloth => cloth.name)
 
@@ -29,7 +26,7 @@ export default function Home() {
         </div>
           </div>
         </div>
-        <div className='lg:col-span-2 sm:col-start-1 lg:row-span-2 lg:col-start-2 lg:row-start-1 border rounded-md h-72'>
+        <div className='lg:col-span-2 sm:col-start-1 lg:row-span-2 lg:col-start-2 lg:row-start-1 border rounded-md lg:h-auto sm:h-72'>
           <Carousel />
         </div>
         <div className='lg:col-span-1 lg:row-span-1 lg:col-start-4 border lg:row-start-1'>
@@ -40,7 +37,6 @@ export default function Home() {
 
         </div>
       </div>
-     <BgImage />
     </div>
   );
 }

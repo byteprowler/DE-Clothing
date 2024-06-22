@@ -42,7 +42,7 @@ const Images = ({ imgIndex }) => {
               scale: imgIndex === idx ? 0.95 : 0.85,
             }}
             transition={SPRING_OPTIONS}
-            className="lg:aspect-video sm:aspect-auto w-full shrink-0 rounded-xl lg:bg-neutral-800 object-cover" // Updated width class to w-full
+            className="lg:aspect-video sm:aspect-video w-full shrink-0 rounded-xl lg:bg-neutral-800 object-cover" // Updated width class to w-full
           />
         );
       })}
@@ -109,7 +109,7 @@ export default function Carousel() {
   };
 
   return (
-    <div className="relative overflow-hidden bg-neutral-950 py-8 h-full rounded-md"> {/* Adjust height here */}
+    <div className="relative overflow-hidden bg-neutral-950 py-8 lg:h-auto sm:h-full rounded-md"> {/* Adjust height here */}
       <motion.div
         drag="x"
         dragConstraints={{
@@ -124,7 +124,7 @@ export default function Carousel() {
         }}
         transition={SPRING_OPTIONS}
         onDragEnd={onDragEnd}
-        className="flex cursor-grab items-center active:cursor-grabbing h-full" // Ensure it takes full height
+        className="flex cursor-grab items-center active:cursor-grabbing lg:h-auto sm:h-full" // Ensure it takes full height
       >
         <Images imgIndex={imgIndex} />
       </motion.div>
