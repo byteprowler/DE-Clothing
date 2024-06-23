@@ -32,6 +32,9 @@ export default function Footer() {
           <p>Sign up for the latest updates and offers</p>
           <div className="mt-4">
             <input type="email" placeholder="Enter your email" required className="w-full p-2 rounded-md text-gray-900 mb-2" />
+            <span className=' flex items-center'>
+            <input type='checkbox' className=' rounded-lg' placeholder='Agree' required /><span className='ml-1'>Agree</span>
+            </span>
             <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-md">Subscribe</button>
           </div>
         </div>

@@ -1,6 +1,5 @@
 import { useRouter } from "next/router";
 import { AiFillProduct } from "react-icons/ai";
-import Image from "next/image";
 import { TbPackageOff, TbCreditCardRefund } from "react-icons/tb";
 import { CiCreditCard1 } from "react-icons/ci";
 import Link from "next/link";
@@ -133,7 +132,7 @@ export default function Navbar() {
          </div>}
         <div className="mr-3">
           <Link href={"/"}>
-          <svg width="230" height="34" viewBox="0 0 270 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="200" height="35" viewBox="0 0 270 34" fill="none" xmlns="http://www.w3.org/2000/svg">
         <style>
           {`
             @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
@@ -333,7 +332,7 @@ export default function Navbar() {
             className="md:flex hidden">{isHelpOpen ? <IoIosArrowUp /> : <IoIosArrowDown />}</motion.span>
           </div>
         </div>
-        <Link className="flex relative items-center gap-x-2" href={"/cart"}>
+        <Link className="flex relative items-center lg:gap-x-2" href={"/cart"}>
           <FaCartShopping />
           {cartItems && cartItems.length > 0 && (
             <span className="absolute top-0 right-14 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full -translate-y-2 translate-x-2">

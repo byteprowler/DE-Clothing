@@ -1,11 +1,19 @@
-<svg width="270" height="34" viewBox="0 0 270 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-    .custom-font {
+<svg width="230" height="34" viewBox="0 0 270 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          {`
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+            .custom-font {
       font-family: 'Poppins', sans-serif;
-      font-weight: 600;
+      font-weight: 400;
+    }
+    .black-text {
       fill: black;
     }
-  </style>
-  <text x="10" y="24" class="custom-font" font-size="24">De Clothing</text>
-</svg>
+    .yellow-text {
+      fill: #f59e0b;
+            }
+          `}
+        </style>
+        <text x="3" y="24" className="custom-font black-text" fontSize="20">De</text>
+        <text x="30" y="24" className="custom-font yellow-text" fontSize="20">Clothings</text>
+      </svg>

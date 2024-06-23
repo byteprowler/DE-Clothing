@@ -101,7 +101,7 @@ export default function Layout({ children }) {
       <div className={loading ? "opacity-50" : "opacity-100"}>
         {children}
       </div>
-          <Footer/>
+      <Footer/>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { FaCartPlus, FaCartArrowDown } from "react-icons/fa6";
 import { productIcons } from "@/data/productIcons";
 import { Brands } from "@/data/productBrand";
 
-const SpringModal = ({ isOpen, setIsOpen, product }) => {
+const Alert = ({ isOpen, setIsOpen, product }) => {
   const { removeFromCart } = useCart();
 
   const handleRemoveFromCart = (e) => {
@@ -68,7 +68,7 @@ const SpringModal = ({ isOpen, setIsOpen, product }) => {
   );
 };
 
-const SpringModalRem = ({ isRem, setIsRem, product }) => {
+const AlertRem = ({ isRem, setIsRem, product }) => {
   const { addToCart } = useCart();
 
   const handleAddToCart = (e) => {
@@ -196,7 +196,7 @@ export default function ProductCard({ product }) {
           </span>
           <span className="ml-1">Add to Cart</span>
         </button>
-        <SpringModal isOpen={isOpen} setIsOpen={setIsOpen} product={product} />
+        <Alert isOpen={isOpen} setIsOpen={setIsOpen} product={product} />
         <button
           className="flex text-center items-center align-middle object-center bg-red-500 p-4 rounded-md my-4"
           onClick={handleRemoveFromCart}
@@ -206,7 +206,7 @@ export default function ProductCard({ product }) {
           </span>
           <span className="ml-1">Remove from Cart</span>
         </button>
-        <SpringModalRem isRem={isRem} setIsRem={setIsRem} product={product} />
+        <AlertRem isRem={isRem} setIsRem={setIsRem} product={product} />
       </div>
     </div>
   );

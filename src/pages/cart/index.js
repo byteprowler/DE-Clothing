@@ -4,7 +4,7 @@ import { TbCurrencyNaira } from 'react-icons/tb';
 import { FaTrash } from 'react-icons/fa6';
 
 export default function Cart() {
-  const { cartItems, removeFromCart } = useCart();
+  const { cartItems, removeFromCart, placeOrder } = useCart();
 
   return (
     <div className="container mx-auto p-4">
@@ -12,7 +12,7 @@ export default function Cart() {
       {cartItems.length === 0 ? (
         <p>Your cart is empty.</p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-4">
           {cartItems.map((item, index) => (
             <div key={index} className="flex items-center border-b-2 hover:shadow-md p-4 rounded-md">
               <Image 
@@ -36,7 +36,8 @@ export default function Cart() {
                 >
                   <FaTrash className="mr-2" /> Remove
                 </button>
-                <button className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-md">
+                <button 
+                className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-md">
                   Place Order
                 </button>
               </div>
