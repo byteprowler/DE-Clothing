@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { TbCurrencyNaira } from "react-icons/tb";
 import { FaCartPlus } from "react-icons/fa6";
 import { useCart } from '@/context/cartContext';
+import { Brands } from '@/data/productBrand';
 
 export default function ProductPage({ product }) {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function ProductPage({ product }) {
         </div>
         <p className="text-gray-700 mb-4">{product.description}</p>
         <p className="text-gray-700 mb-2 flex text-center gap-2 items-center">
-          Brand: {product.brand}
+          Brand: {Brands[product.name]}
         </p>
         <p className="text-gray-700 mb-2">Material: {product.material}</p>
         <p className="text-gray-700 mb-2">

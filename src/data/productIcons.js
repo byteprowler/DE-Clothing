@@ -1,10 +1,8 @@
-import { TbCurrencyNaira } from "react-icons/tb";
-import { FaTshirt, FaCartPlus } from "react-icons/fa6";
 import { FaShirt } from "react-icons/fa6";
 import { GiShorts, GiMonclerJacket, GiTrousers, GiShirt, GiDress, GiHoodie, GiSleevelessJacket, GiRolledCloth } from "react-icons/gi";
 
 export const productIcons = {
-    'T-shirt': <FaTshirt />,
+    'Polo Shirt': <FaShirt />,
     'Running Shorts': <GiShorts className='text-[#E34F26]' />,
       'Denim Jacket': <GiMonclerJacket className='text-[#E34F26]' />,
       'Cargo Pants': <GiTrousers className='text-[#E34F26]' />,

@@ -1,12 +1,12 @@
 import { useCart } from "@/context/cartContext";
 import { TbCurrencyNaira } from "react-icons/tb";
-import { FiAlertCircle } from "react-icons/fi";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaCartPlus, FaCartArrowDown } from "react-icons/fa6";
 import { productIcons } from "@/data/productIcons";
+import { Brands } from "@/data/productBrand";
 
 const SpringModal = ({ isOpen, setIsOpen, product }) => {
   const { removeFromCart } = useCart();
@@ -173,7 +173,7 @@ export default function ProductCard({ product }) {
           {product.price.toFixed(2)}
         </p>
         <p className="text-gray-700 mb-2 flex text-center gap-2 items-center">
-          Brand: {product.brand} {/* Ensure this is a string */}
+          Brand: {Brands[product.name] || null} {/* Ensure this is a string */}
         </p>
         <p className="text-gray-700 mb-2">Material: {product.material}</p>
         <p className="text-gray-700 mb-2">
