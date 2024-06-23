@@ -14,6 +14,18 @@ export const CartProvider = ({ children }) => {
     setCartItems((prevCart) => [...prevCart, product]);
   };
 
+const removeFromCart = (product) => {
+   setCartItems((prevItems) => {
+      const itemIndex = prevItems.findIndex(item => item.id === product.id);
+      if (itemIndex > -1) {
+        const newCartItems = [...prevItems];
+        newCartItems.splice(itemIndex, 1); // Remove only one instance
+        return newCartItems;
+      }
+      return prevItems;
+    });
+  };
+  
   const clearCart = () => {
     setCartItems([]);
   };
@@ -33,7 +45,7 @@ export const CartProvider = ({ children }) => {
   };
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, orders, placeOrder }}>
+    <CartContext.Provider value={{ cartItems, addToCart, orders, placeOrder, removeFromCart }}>
       {children}
     </CartContext.Provider>
   );

@@ -334,30 +334,15 @@ export default function Navbar() {
           </div>
         </div>
         <Link className="flex relative items-center gap-x-2" href={"/cart"}>
-        <FaCartShopping />
-        {cartItems && cartItems.length > 0 && (
-           <span className="absolute top-0 right-14 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full -translate-y-2 translate-x-2">
-             {cartItems.length}
-           </span>
-         )}
+          <FaCartShopping />
+          {cartItems && cartItems.length > 0 && (
+            <span className="absolute top-0 right-14 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full -translate-y-2 translate-x-2">
+              {cartItems.length}
+            </span>
+          )}
           <span className="lg:ml-1 md:flex hidden">Cart</span>
         </Link>
       </div>
-        {/* <div onSubmit={handleSearch} className="md:hidden flex bottom-2 sm:block w-full gap-2">
-        <input
-          type="text"
-          placeholder="Search Products, Brands and Categories"
-          className="w-full py-2 px-4 focus:outline-none border rounded-md" 
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
-        <button
-          type="submit"
-          className="bg-yellow-500 hover:bg-yellow-700 text-white px-4 hover:shadow-md rounded-md py-2"
-        >
-          Search
-        </button>
-      </div> */}
       {showResults && <SearchResults results={filteredProducts} />}
     </nav>
   );

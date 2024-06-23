@@ -1,34 +1,49 @@
 import Image from 'next/image';
 import { useCart } from '@/context/cartContext';
+import { TbCurrencyNaira } from 'react-icons/tb';
+import { FaTrash } from 'react-icons/fa6';
 
 export default function Cart() {
-  const { cartItems } = useCart();
+  const { cartItems, removeFromCart } = useCart();
 
   return (
-    <div>
-      <div className="container mx-auto p-4">
-        <h1 className="text-2xl font-bold mb-4">Shopping Cart</h1>
-        {cartItems.length === 0 ? (
-          <p>Your cart is empty.</p>
-        ) : (
-          <div className=' grid grid-cols-2 gap-2 py-2 rounded-md'>
-            {cartItems.map((item, index) => (
-              <div key={index}>
-                <div className="flex items-center border-b-2 hover:shadow-md">
-                  <Image src={item.image} alt={item.name} className="w-16 ml-3 rounded-md h-16 object-cover" width={400} height={400} />
-                  <div className=' justify-between'>
-                  <div className="ml-4">
-                    <h2 className="text-xl">{item.name}</h2>
-                    <p className="text-gray-700">${item.price.toFixed(2)}</p>
-                  </div>
-                <button className=' ml-4'>Place Order</button>
-                  </div>
-                </div>
+    <div className="container mx-auto p-4">
+      <h1 className="text-2xl font-bold mb-4">Shopping Cart</h1>
+      {cartItems.length === 0 ? (
+        <p>Your cart is empty.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {cartItems.map((item, index) => (
+            <div key={index} className="flex items-center border-b-2 hover:shadow-md p-4 rounded-md">
+              <Image 
+                src={item.image} 
+                alt={item.name} 
+                className="w-16 h-16 object-cover rounded-md" 
+                width={64} 
+                height={64} 
+              />
+              <div className="ml-4 flex-1">
+                <h2 className="text-xl">{item.name}</h2>
+                <p className="text-gray-700 flex items-center">
+                  <TbCurrencyNaira />
+                  {item.price.toFixed(2)}
+                </p>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+              <div className="flex flex-col items-end">
+                <button 
+                  className="text-white bg-red-500 hover:bg-red-600 p-2 rounded-md flex items-center mb-2"
+                  onClick={() => removeFromCart(item)}
+                >
+                  <FaTrash className="mr-2" /> Remove
+                </button>
+                <button className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-md">
+                  Place Order
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -5,11 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaTshirt, FaCartPlus } from "react-icons/fa6";
-import { FaShirt } from "react-icons/fa6";
+import { FaCartPlus, FaCartArrowDown } from "react-icons/fa6";
 import { productIcons } from "@/data/productIcons";
 
 const SpringModal = ({ isOpen, setIsOpen, product }) => {
+  const { removeFromCart } = useCart();
+
+  const handleRemoveFromCart = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setIsOpen(false)
+    removeFromCart(product);
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -27,27 +35,87 @@ const SpringModal = ({ isOpen, setIsOpen, product }) => {
             onClick={(e) => e.stopPropagation()}
             className="bg-gradient-to-br from-yellow-600 to-orange-600 text-white p-6 rounded-lg w-full max-w-lg shadow-xl cursor-default relative overflow-hidden"
           >
-            <FiAlertCircle className="text-white/10 rotate-12 text-[250px] absolute z-0 -top-24 -left-24" />
+            <FaCartArrowDown className="text-white/10 rotate-12 text-[250px] absolute z-0 -top-24 -left-24" />
             <div className="relative z-10">
               <div className="bg-white w-16 h-16 mb-2 rounded-full text-3xl text-indigo-600 grid place-items-center mx-auto">
-                <FiAlertCircle />
+                <FaCartArrowDown />
               </div>
               <h3 className="text-3xl font-bold text-center mb-2">
-                Product Added To Cart!
+                {product.name}
               </h3>
               <p className="text-center mb-6">
-                {product.name}
+                Product Added To Cart!
               </p>
               <div className="flex gap-2">
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleRemoveFromCart}
                   className="bg-transparent hover:bg-white/10 transition-colors text-white font-semibold w-full py-2 rounded"
                 >
                   Nah, go back
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="bg-white hover:opacity-90 transition-opacity text-indigo-600 font-semibold w-full py-2 rounded"
+                  className="bg-white hover:opacity-90 transition-opacity text-yellow-600 font-semibold w-full py-2 rounded"
+                >
+                  Understood!
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+const SpringModalRem = ({ isRem, setIsRem, product }) => {
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setIsRem(false);
+    addToCart(product);
+  };
+
+  return (
+    <AnimatePresence>
+      {isRem && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setIsRem(false)}
+          className="bg-slate-900/20 backdrop-blur p-8 fixed inset-0 z-50 grid place-items-center overflow-y-scroll cursor-pointer"
+        >
+          <motion.div
+            initial={{ scale: 0, rotate: "12.5deg" }}
+            animate={{ scale: 1, rotate: "0deg" }}
+            exit={{ scale: 0, rotate: "0deg" }}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-gradient-to-br from-yellow-600 to-orange-600 text-white p-6 rounded-lg w-full max-w-lg shadow-xl cursor-default relative overflow-hidden"
+          >
+            <FaCartArrowDown className="text-white/10 rotate-12 text-[250px] absolute z-0 -top-24 -left-24" />
+            <div className="relative z-10">
+              <div className="bg-white w-16 h-16 mb-2 rounded-full text-3xl text-indigo-600 grid place-items-center mx-auto">
+                <FaCartArrowDown />
+              </div>
+              <h3 className="text-3xl font-bold text-center mb-2">
+                Remove {product.name} from Cart
+              </h3>
+              <p className="text-center mb-6">
+                are You sure you want to remove {product.name} from your Cart
+              </p>
+              <div className="flex gap-2">
+                <button
+                  onClick={handleAddToCart}
+                  className="bg-transparent hover:bg-white/10 transition-colors text-white font-semibold w-full py-2 rounded"
+                >
+                  Nah, go back
+                </button>
+                <button
+                  onClick={() => setIsRem(false)}
+                  className="bg-white hover:opacity-90 transition-opacity text-yellow-600 font-semibold w-full py-2 rounded"
                 >
                   Understood!
                 </button>
@@ -61,15 +129,24 @@ const SpringModal = ({ isOpen, setIsOpen, product }) => {
 };
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const { addToCart, removeFromCart, cart } = useCart();
   const slug = product.name.toLowerCase().replace(/\s+/g, '-');
   const [isOpen, setIsOpen] = useState(false);
+  const [isRem, setIsRem] = useState(false);
+  const isInCart = cart && cart.some(item => item.id === product.id);
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
     e.preventDefault();
     setIsOpen(true);
     addToCart(product);
+  };
+
+  const handleRemoveFromCart = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setIsRem(true);
+    removeFromCart(product);
   };
 
   return (
@@ -96,7 +173,7 @@ export default function ProductCard({ product }) {
           {product.price.toFixed(2)}
         </p>
         <p className="text-gray-700 mb-2 flex text-center gap-2 items-center">
-          Brand: {product.brand}
+          Brand: {product.brand} {/* Ensure this is a string */}
         </p>
         <p className="text-gray-700 mb-2">Material: {product.material}</p>
         <p className="text-gray-700 mb-2">
@@ -112,6 +189,7 @@ export default function ProductCard({ product }) {
         <button
           className="flex text-center items-center align-middle object-center bg-yellow-500 p-4 rounded-md my-4"
           onClick={handleAddToCart}
+          disabled={isInCart}
         >
           <span>
             <FaCartPlus />
@@ -119,6 +197,16 @@ export default function ProductCard({ product }) {
           <span className="ml-1">Add to Cart</span>
         </button>
         <SpringModal isOpen={isOpen} setIsOpen={setIsOpen} product={product} />
+        <button
+          className="flex text-center items-center align-middle object-center bg-red-500 p-4 rounded-md my-4"
+          onClick={handleRemoveFromCart}
+        >
+          <span>
+            <FaCartArrowDown />
+          </span>
+          <span className="ml-1">Remove from Cart</span>
+        </button>
+        <SpringModalRem isRem={isRem} setIsRem={setIsRem} product={product} />
       </div>
     </div>
   );
