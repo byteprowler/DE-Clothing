@@ -4,13 +4,12 @@ import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Footer from "./Footer";
-import {Pacifico} from 'next/font/google';
+import { Pacifico } from "next/font/google";
 
-
-
-export const paci=Pacifico({subsets:["latin"],
-  weight:["400"],
-})
+export const paci = Pacifico({
+  subsets: ["latin"],
+  weight: ["400"],
+});
 
 const variants = {
   initial: {
@@ -55,7 +54,8 @@ export default function Layout({ children }) {
 
   useEffect(() => {
     const handleStart = () => setLoading(true);
-    const handleComplete = () => setTimeout(() => setLoading(false), 4000); // Loader stays for 4 seconds
+    const handleComplete = () =>
+      setTimeout(() => setLoading(false), 4000); // Loader stays for 4 seconds
 
     router.events.on("routeChangeStart", handleStart);
     router.events.on("routeChangeComplete", handleComplete);
@@ -70,39 +70,42 @@ export default function Layout({ children }) {
 
   return (
     <div className={paci.className}>
-     <Head>
+      <Head>
         <title>De Clothing</title>
         <meta name="description" content="Clothing at its Peak" />
         <meta name="keywords" content="html, tailwindcss, js, javascript" />
 
         {/* Open Graph Tags */}
         <meta property="og:title" content="De Clothing - Clothing at its Peak" />
-        <meta property="og:description" content="Explore the latest trends in fashion with De Clothing. High-quality apparel for every occasion." />
-        <meta property="og:image" content="https://decloth.vercel.app/de-cloth.png" />
-        <meta property="og:url" content="https://yourwebsite.com" />
+        <meta
+          property="og:description"
+          content="Explore the latest trends in fashion with De Clothing. High-quality apparel for every occasion."
+        />
+        <meta property="og:image" content="/de-cloth.png" />
+        <meta property="og:url" content={process.env.NEXT_PUBLIC_BASE_URL} />
         <meta property="og:type" content="website" />
 
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="De Clothing - Clothing at its Peak" />
-        <meta name="twitter:description" content="Explore the latest trends in fashion with De Clothing. High-quality apparel for every occasion." />
-        <meta name="twitter:image" content="https://yourwebsite.com/path/to/image.jpg" />
-        <meta name="twitter:url" content="https://yourwebsite.com" />
+        <meta
+          name="twitter:description"
+          content="Explore the latest trends in fashion with De Clothing. High-quality apparel for every occasion."
+        />
+        <meta name="twitter:image" content="/de-cloth.png" />
+        <meta name="twitter:url" content={process.env.NEXT_PUBLIC_BASE_URL} />
       </Head>
 
       {loading && (
-        <div className="fixed inset-0  bg-yellow-500 flex flex-col justify-center items-center z-50">
+        <div className="fixed inset-0 bg-yellow-500 flex flex-col justify-center items-center z-50">
           <BarLoader />
           <p className="text-white lg:text-2xl sm:text-sm mt-4">Loading...</p>
         </div>
       )}
 
       <Navbar />
-      <div className={loading ? "opacity-50" : "opacity-100"}>
-        {children}
-      </div>
-      <Footer/>
+      <div className={loading ? "opacity-50" : "opacity-100"}>{children}</div>
+      <Footer />
     </div>
   );
 }
-
