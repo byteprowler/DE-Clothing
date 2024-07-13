@@ -1,11 +1,10 @@
 import { useRouter } from 'next/router';
-import { clothingbrandss } from '@/data/brands';
+import { clothingProducts } from '@/data/product';
 import Image from 'next/image';
 import { TbCurrencyNaira } from "react-icons/tb";
 import { FaCartPlus } from "react-icons/fa6";
 import { useCart } from '@/context/cartContext';
-import { Brands } from '@/data/brandsBrand';
-import { clothingProducts } from '@/data/product';
+import { Brands } from '@/data/productBrand';
 
 export default function BrandsPage({ brands }) {
   const router = useRouter();
