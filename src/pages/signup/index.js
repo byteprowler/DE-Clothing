@@ -36,6 +36,7 @@ export default function AuthPage() {
     }
     // Redirect or show a message on success
     router.push("/dashboard");
+    alert("Registration Successful")
   };
 
   return (
@@ -44,7 +45,7 @@ export default function AuthPage() {
         <h2 className="text-2xl font-bold mb-6">
           {isSignup ? "Sign Up" : "Sign In"}
         </h2>
-        <form onSubmit={handleSubmit}>
+        <div onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-gray-700 mb-2" htmlFor="email">
               Email
@@ -92,13 +93,15 @@ export default function AuthPage() {
               />
             </div>
           )}
+          <Link href={"/dashboard"}>
           <button
             type="submit"
             className="w-full bg-yellow-500 text-white py-2 px-4 rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          >
+            >
             {isSignup ? "Sign Up" : "Sign In"}
           </button>
-        </form>
+            </Link>
+        </div>
         <div className="mt-4 text-center">
           <button
             onClick={toggleForm}

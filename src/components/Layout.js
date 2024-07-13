@@ -75,7 +75,6 @@ export default function Layout({ children }) {
         <meta name="description" content="Clothing at its Peak" />
         <meta name="keywords" content="html, tailwindcss, js, javascript" />
 
-        {/* Open Graph Tags */}
         <meta property="og:title" content="De Clothing - Clothing at its Peak" />
         <meta
           property="og:description"
@@ -104,7 +103,9 @@ export default function Layout({ children }) {
       )}
 
       <Navbar />
-      <div className={loading ? "opacity-50" : "opacity-100"}>{children}</div>
+      <div className={loading ? "opacity-50 pointer-events-none" : "opacity-100"}>
+        {children}
+      </div>
       <Footer />
     </div>
   );

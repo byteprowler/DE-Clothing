@@ -6,10 +6,10 @@ const imgs = [
   "/leather_jacket.jpg",
   "/sports_jacket.jpg",
   "/winter_coat.jpg",
-  "summer_dress.jpg",
+  "/summer_dress.jpg",
   "/casual_shorts.jpg",
   "/skinny_jeans.jpg",
-  "basic_tshirt.jpg",
+  "/basic_tshirt.jpg",
   "/formal_blazer.jpg",
   "/hoodie.jpg",
 ];
@@ -42,14 +42,13 @@ const Images = ({ imgIndex }) => {
               scale: imgIndex === idx ? 0.95 : 0.85,
             }}
             transition={SPRING_OPTIONS}
-            className="lg:aspect-video sm:aspect-video w-full shrink-0 rounded-xl lg:bg-neutral-800 object-cover" // Updated width class to w-full
+            className="aspect-video w-full shrink-0 rounded-xl object-cover"
           />
         );
       })}
     </>
   );
 };
-
 
 const Dots = ({ imgIndex, setImgIndex }) => {
   return (
@@ -109,7 +108,7 @@ export default function Carousel() {
   };
 
   return (
-    <div className="relative overflow-hidden bg-neutral-950 py-8 lg:h-auto sm:h-full rounded-md"> {/* Adjust height here */}
+    <div className="relative overflow-hidden bg-neutral-950 py-8 lg:h-auto sm:h-full rounded-md">
       <motion.div
         drag="x"
         dragConstraints={{
@@ -124,12 +123,12 @@ export default function Carousel() {
         }}
         transition={SPRING_OPTIONS}
         onDragEnd={onDragEnd}
-        className="flex cursor-grab items-center active:cursor-grabbing lg:h-auto sm:h-full" // Ensure it takes full height
+        className="flex cursor-grab items-center active:cursor-grabbing w-full h-full" // Ensure it takes full width and height
       >
         <Images imgIndex={imgIndex} />
       </motion.div>
       <Dots imgIndex={imgIndex} setImgIndex={setImgIndex} />
-        <GradientEdges />
+      <GradientEdges />
     </div>
   );
 }

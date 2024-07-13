@@ -182,13 +182,14 @@ export default function Navbar() {
           className="relative"
         >
           <motion.div
+            onMouseLeave={() => setIsAccOpen(false)}
             initial="closed"
             animate={isAccOpen ? "open" : "closed"}
             variants={wrapperVariants}
-            className="absolute top-full -left-[100px] transform -translate-x-[130px] mt-2 bg-white border overflow-hidden rounded-md shadow-md w-56"
+            className="fixed top-[60px] lg:translate-x-0 left-1/2 transform -translate-x-1/2 sm:left-auto sm:right-[10px] mt-2 bg-white border overflow-hidden rounded-md shadow-md sm:w-56 xl:w-64 z-50"
           >
             <motion.div className="p-4 text-center">
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsAccOpen(false)}>
                 <Link href={'/signup'}>
                 <button className="w-full flex items-center py-2 rounded-md bg-yellow-500 px-4 text-left">
                   <motion.span variants={actionIconVariants}>
@@ -198,7 +199,7 @@ export default function Navbar() {
                 </button>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsAccOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full hover:text-yellow-500 items-center py-2 px-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -208,7 +209,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsAccOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full items-center py-2 px-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -218,7 +219,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsAccOpen(false)}>
                 <Link href="/">
                   <div className="flex items-center w-full py-2 px-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -235,7 +236,7 @@ export default function Navbar() {
             className="flex items-center hover:text-yellow-500 hover:cursor-pointer"
             onClick={toggleAccount}
           >
-            <HiUser />
+            <HiUser />                                               
             <span className="lg:ml-1 md:flex hidden">Account</span>
             <motion.span className="md:flex hidden" variants={iconVariants}>
               {isAccOpen ? <IoIosArrowUp /> : <IoIosArrowDown />}
@@ -245,13 +246,14 @@ export default function Navbar() {
         {/* Help Center */}
         <div className="relative">
           <motion.div
+            onMouseLeave={() => setIsHelpOpen(false)}
             initial={false}
             animate={isHelpOpen ? "open" : "closed"}
             variants={wrapperVariants}
-            className="absolute top-full -left-[100px] transform -translate-x-[130px] mt-2 bg-white border rounded-md shadow-md overflow-hidden w-64"
+            className="fixed top-[60px] lg:translate-x-0 left-1/2 transform -translate-x-1/2 sm:left-auto sm:right-[10px] mt-2 bg-white border overflow-hidden rounded-md shadow-md xl:w-64 sm:w-56 z-50"
           >
             <motion.div className="p-4 text-center">
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <Link href={`/`}>
                 <div className="w-full flex items-center py-2 text-left">
                   <motion.span variants={actionIconVariants}>
@@ -261,7 +263,7 @@ export default function Navbar() {
                 </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full items-center py-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -271,7 +273,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full items-center py-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -281,7 +283,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full items-center py-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -291,7 +293,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full items-center py-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -301,7 +303,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <Link href="/">
                   <div className="flex w-full items-center py-2 text-left">
                     <motion.span variants={actionIconVariants}>
@@ -311,7 +313,7 @@ export default function Navbar() {
                   </div>
                 </Link>
               </motion.div>
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} onClick={() => setIsHelpOpen(false)}>
                 <button className="w-full py-2 flex items-center rounded-md bg-yellow-500 px-4 text-left">
                   <span className="mr-1">Live Chat</span>
                   <span>
@@ -335,7 +337,7 @@ export default function Navbar() {
         <Link className="flex relative items-center lg:gap-x-2" href={"/cart"}>
           <FaCartShopping />
           {cartItems && cartItems.length > 0 && (
-            <span className="absolute top-0 right-14 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full -translate-y-2 translate-x-2">
+            <span className="absolute top-0 lg:right-14 sm:right-4 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full -translate-y-2 translate-x-2">
               {cartItems.length}
             </span>
           )}
