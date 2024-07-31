@@ -201,11 +201,11 @@ export default function Navbar() {
               </motion.div>
               <motion.div variants={itemVariants} onClick={() => setIsAccOpen(false)}>
                 <Link href="/">
-                  <div className="flex w-full hover:text-yellow-500 items-center py-2 px-2 text-left">
+                  <div className="flex w-full items-center py-2 px-2 text-left">
                     <motion.span variants={actionIconVariants}>
                       <HiUser className="flex" />
                     </motion.span>
-                    <span className="ml-1">Account</span>
+                    <span className="ml-1 hover:text-yellow-500">Account</span>
                   </div>
                 </Link>
               </motion.div>
@@ -215,7 +215,7 @@ export default function Navbar() {
                     <motion.span variants={actionIconVariants}>
                       <FiPackage className="flex" />
                     </motion.span>
-                    <span className="ml-1">Orders</span>
+                    <span className="ml-1 hover:text-yellow-500">Orders</span>
                   </div>
                 </Link>
               </motion.div>
@@ -225,7 +225,7 @@ export default function Navbar() {
                     <motion.span variants={actionIconVariants}>
                       <FaHeart />
                     </motion.span>
-                    <span className="ml-1">Saved Items</span>
+                    <span className="ml-1 hover:text-yellow-500">Saved Items</span>
                   </div>
                 </Link>
               </motion.div>
@@ -259,7 +259,7 @@ export default function Navbar() {
                   <motion.span variants={actionIconVariants}>
                     <FcCustomerSupport className="flex" />
                   </motion.span>
-                  <span className="ml-1">Help Center</span>
+                  <span className="ml-1 hover:text-yellow-500">Help Center</span>
                 </div>
                 </Link>
               </motion.div>
@@ -269,7 +269,7 @@ export default function Navbar() {
                     <motion.span variants={actionIconVariants}>
                       <HiUser className="flex" />
                     </motion.span>
-                    <span className="ml-1">Place An Order</span>
+                    <span className="ml-1 hover:text-yellow-500">Place An Order</span>
                   </div>
                 </Link>
               </motion.div>
@@ -279,7 +279,7 @@ export default function Navbar() {
                     <motion.span variants={actionIconVariants}>
                       <CiCreditCard1 className="flex" />
                     </motion.span>
-                    <span className="ml-1">Payment Option</span>
+                    <span className="ml-1 hover:text-yellow-500">Payment Option</span>
                   </div>
                 </Link>
               </motion.div>

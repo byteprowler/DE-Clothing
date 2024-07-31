@@ -4,7 +4,8 @@ import Header from '@/components/Header';
 
 export default function Home() {
   return (
-    <div className='h-full w-full bg-cover bg-center bg-decloth mix-blend-color-burn'>
+    <>
+      {/* <div className='h-full w-full bg-cover bg-center bg-decloth mix-blend-color-burn'/> */}
       <Header />
       <div className='mx-5 grid lg:grid-cols-4 sm:grid-cols-1 md:grid-cols-2 gap-4 md:grid-rows-2 lg:grid-rows-4 sm:grid-rows-1 mt-3'>
         <div className='lg:col-span-1 lg:col-start-1 bg-white group-hover:text-yellow-500 row-span-2 px-4 py-4 gap-y-28 rounded-md border'>
@@ -37,6 +38,6 @@ export default function Home() {
           {/* Add content or remove this div if not needed */}
         </div>
       </div>
-    </div>
+    </>
   );
 }

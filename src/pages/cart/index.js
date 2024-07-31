@@ -24,9 +24,11 @@ export default function Cart() {
               />
               <div className="ml-4 flex-1">
                 <h2 className="text-xl">{item.name}</h2>
+                <h2 className="text-md">{item.color}</h2>
+                <h2 className="text-md">{item.quantity}</h2>
                 <p className="text-gray-700 flex items-center">
                   <TbCurrencyNaira />
-                  {item.price.toFixed(2)}
+                  {item.price.toFixed(2)*item.quantity}
                 </p>
               </div>
               <div className="flex flex-col items-end">
