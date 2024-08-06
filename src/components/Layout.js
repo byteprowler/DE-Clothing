@@ -4,9 +4,9 @@ import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Footer from "./Footer";
-import { Pacifico } from "next/font/google";
+import { Kanit } from "next/font/google";
 
-export const paci = Pacifico({
+export const paci = Kanit({
   subsets: ["latin"],
   weight: ["400"],
 });

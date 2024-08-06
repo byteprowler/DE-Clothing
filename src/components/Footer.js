@@ -3,8 +3,36 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-yellow-600 lg:h-[60vh] sm:h-auto text-white py-10">
-      <div className="container mx-auto px-4 flex flex-wrap justify-between">
+    <footer className="bg-yellow-600 lg:h-[60vh] flex flex-row xl:flex-row sm:flex-row justify-between space-x-5 p-6 leading-[45px] sm:h-auto text-white py-10">
+      <div>
+        <h2 className='font-extrabold'>Get Support</h2>
+        <h4>Help Center</h4>
+        <h4>Live Chat</h4>
+        <h4>Check Order Status</h4>
+        <h4>Refunds</h4>
+      </div>
+      <div>
+        <h2 className='font-extrabold'>Get Support</h2>
+        <h4>Help Center</h4>
+        <h4>Live Chat</h4>
+        <h4>Check Order Status</h4>
+        <h4>Refunds</h4>
+      </div>
+      <div>
+        <h2 className='font-extrabold'>Get Support</h2>
+        <h4>Help Center</h4>
+        <h4>Live Chat</h4>
+        <h4>Check Order Status</h4>
+        <h4>Refunds</h4>
+      </div>
+      <div>
+        <h2 className='font-extrabold'>Get Support</h2>
+        <h4>Help Center</h4>
+        <h4>Live Chat</h4>
+        <h4>Check Order Status</h4>
+        <h4>Refunds</h4>
+      </div>
+      {/* <div className="container mx-auto px-4 flex flex-wrap justify-between">
         <div className="w-full md:w-1/4 mb-6 md:mb-0">
           <h4 className="text-lg font-bold mb-4">De Clothings</h4>
           <p>Clothing at its Peak.</p>
@@ -41,7 +69,7 @@ export default function Footer() {
       </div>
       <div className="mt-10 text-center bottom-0 text-gray-500">
         <p>&copy; 2024 De Clothings. All rights reserved.</p>
-      </div>
+      </div> */}
     </footer>
   )
 }
