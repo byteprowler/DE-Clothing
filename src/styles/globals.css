@@ -52,7 +52,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .header-nav a, .nav-category > button, .account-button, .bag-button { background: none; border: 0; padding: 9px 0; cursor: pointer; font: inherit; }
 .header-nav a:hover, .header-nav button:hover, .footer-links a:hover { color: var(--signal); }
 .nav-category { position: relative; }
-.nav-category > button span { padding-left: 4px; }
+.nav-category > button { display: inline-flex; align-items: center; gap: 5px; line-height: 1.4; }
+.nav-category > button .category-chevron { display: block; width: 13px; height: 13px; flex: 0 0 13px; overflow: visible; }
 .nav-dropdown { display: none; position: absolute; left: -16px; top: 100%; min-width: 178px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); flex-direction: column; gap: 14px; }
 .nav-category:hover .nav-dropdown, .nav-category:focus-within .nav-dropdown { display: flex; }
 .wordmark, .footer-mark { font-size: 19px; font-weight: 900; letter-spacing: -.07em; white-space: nowrap; }
