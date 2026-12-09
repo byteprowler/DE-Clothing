@@ -4,12 +4,10 @@ import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Footer from "./Footer";
-import { Kanit } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 
-export const paci = Kanit({
-  subsets: ["latin"],
-  weight: ["400"],
-});
+export const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+export const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-jetbrains-mono" });
 
 const variants = {
   initial: {
@@ -69,30 +67,22 @@ export default function Layout({ children }) {
   }, [router]);
 
   return (
-    <div className={paci.className}>
+    <div className={`${inter.variable} ${jetBrainsMono.variable} font-sans`}>
       <Head>
-        <title>De Clothing</title>
-        <meta name="description" content="Clothing at its Peak" />
-        <meta name="keywords" content="html, tailwindcss, js, javascript" />
-
-        <meta property="og:title" content="De Clothing - Clothing at its Peak" />
-        <meta
-          property="og:description"
-          content="Explore the latest trends in fashion with De Clothing. High-quality apparel for every occasion."
-        />
-        <meta property="og:image" content="/de-cloth.png" />
-        <meta property="og:url" content={process.env.NEXT_PUBLIC_BASE_URL} />
+        <title>{router.pathname === "/" ? "PRWLR // STUDIO — Desert Transit, Issue 001" : "De Clothing"}</title>
+        <meta name="description" content={router.pathname === "/" ? "Functional streetwear for the in-between. Discover the PRWLR Studio Desert Transit collection." : "Clothing at its Peak"} />
+        <meta name="keywords" content="PRWLR Studio, streetwear, Desert Transit, utility clothing" />
+        <meta name="theme-color" content="#F4F4F2" />
+        <meta property="og:title" content="PRWLR // STUDIO — Desert Transit" />
+        <meta property="og:description" content="Uniforms for the unpaved. Explore the Desert Transit collection." />
+        <meta property="og:image" content="/prwlr-campaign.png" />
+        <meta property="og:url" content={process.env.NEXT_PUBLIC_BASE_URL || "/"} />
         <meta property="og:type" content="website" />
-
-        {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="De Clothing - Clothing at its Peak" />
-        <meta
-          name="twitter:description"
-          content="Explore the latest trends in fashion with De Clothing. High-quality apparel for every occasion."
-        />
-        <meta name="twitter:image" content="/de-cloth.png" />
-        <meta name="twitter:url" content={process.env.NEXT_PUBLIC_BASE_URL} />
+        <meta name="twitter:title" content="PRWLR // STUDIO — Desert Transit" />
+        <meta name="twitter:description" content="Uniforms for the unpaved. Explore the Desert Transit collection." />
+        <meta name="twitter:image" content="/prwlr-campaign.png" />
+        <meta name="twitter:url" content={process.env.NEXT_PUBLIC_BASE_URL || "/"} />
       </Head>
 
       {loading && (
@@ -102,11 +92,11 @@ export default function Layout({ children }) {
         </div>
       )}
 
-      <Navbar />
+      {router.pathname !== "/" && <Navbar />}
       <div className={loading ? "opacity-50 pointer-events-none" : "opacity-100"}>
         {children}
       </div>
-      <Footer />
+      {router.pathname !== "/" && <Footer />}
     </div>
   );
 }
