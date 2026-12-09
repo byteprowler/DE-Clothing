@@ -16,7 +16,7 @@ export const CartProvider = ({ children }) => {
 
 const removeFromCart = (product) => {
    setCartItems((prevItems) => {
-      const itemIndex = prevItems.findIndex(item => item.id === product.id);
+      const itemIndex = prevItems.findIndex(item => item.id === product.id && item.selectedSize === product.selectedSize);
       if (itemIndex > -1) {
         const newCartItems = [...prevItems];
         newCartItems.splice(itemIndex, 1); // Remove only one instance
@@ -45,7 +45,7 @@ const removeFromCart = (product) => {
   };
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, orders, placeOrder, removeFromCart }}>
+    <CartContext.Provider value={{ cartItems, addToCart, orders, placeOrder, removeFromCart, clearCart }}>
       {children}
     </CartContext.Provider>
   );
